@@ -23,7 +23,8 @@ The 20-gene shortlist locked in the oral-cancer-biomarkers project, plus **CXCL1
 
 ```
 GSE103322 matrix ──► LOAD_DATA ──► hnscc.h5ad ──┬──► LOCALIZE_MARKERS ──► dot plot, placement tables
-                                                └──► PER_PATIENT_TEST ──► per-patient tests, summary, heatmap
+                                                ├──► PER_PATIENT_TEST ──► per-patient tests, summary, heatmap
+                                                └──► MAKE_UMAP ─────────► UMAP figures
 ```
 
 | Step | Script | What it does |
@@ -31,6 +32,7 @@ GSE103322 matrix ──► LOAD_DATA ──► hnscc.h5ad ──┬──► LOC
 | `LOAD_DATA` | `bin/load_data.py` | Reads the GEO matrix in chunks into a sparse AnnData object; cleans labels (patient IDs, malignant / non-malignant / unresolved). |
 | `LOCALIZE_MARKERS` | `bin/localize_markers.py` | Mean expression and % of cells expressing each gene per cell type; places each gene in the compartment where it is highest (not detected if < 5% of cells everywhere). |
 | `PER_PATIENT_TEST` | `bin/per_patient_test.py` | Within each eligible patient, Wilcoxon rank-sum test of malignant vs non-malignant cells; Benjamini-Hochberg FDR across all patient × gene tests. |
+| `MAKE_UMAP` | `bin/make_umap.py` | 2,000 most variable genes → PCA (30 components) → neighbour graph → UMAP, with a fixed random seed so the map is identical on every run. |
 
 ## Decisions (made before looking at the results)
 
@@ -41,6 +43,16 @@ GSE103322 matrix ──► LOAD_DATA ──► hnscc.h5ad ──┬──► LOC
 5. **Wilcoxon rank-sum test** rather than a t-test, because single-cell values are mostly zeros and far from normally distributed.
 
 ## Results
+
+### A map of all 5,902 cells
+
+![UMAP by cell type and patient](results/umap_celltype_patient.png)
+
+Each dot is a cell; cells with similar gene activity sit close together. Immune and stromal cells form one island per cell type, mixing all patients. Malignant cells instead form a separate island for each patient: every tumor has its own expression profile (inter-tumor heterogeneity, as reported by Puram et al.). This is why biomarkers are tested within each patient rather than across pooled cells.
+
+![UMAP coloured by biomarker](results/umap_markers.png)
+
+KRT16, WDR66 and CXCL14 light up the malignant islands; LRRC15 and ADAMTS2 light up the fibroblast island. CXCL14 is also expressed by a subset of fibroblasts.
 
 ### Where each biomarker is made
 
