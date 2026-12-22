@@ -1,0 +1,16 @@
+# data: downloaded from GEO, and the pipeline recreates the rest
+data/
+results/*.h5ad
+
+# Nextflow's working files and logs
+work/
+.nextflow/
+.nextflow.log*
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Mac
+.DS_Store

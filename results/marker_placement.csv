@@ -1,0 +1,22 @@
+gene,source,placed_in,mean_expr_top,pct_expressing_top,mean_malignant,mean_stromal,mean_immune
+CRISP3,oral-cancer-biomarkers shortlist,not detected,0.009968,1.309,0.009968,0.00127,0.001017
+KRT4,oral-cancer-biomarkers shortlist,not detected,0.02732,1.535,0.02732,0,0.001674
+CAPN14,oral-cancer-biomarkers shortlist,not detected,0.04775,2.709,0.04775,0.005299,0.002953
+ADAMTS2,oral-cancer-biomarkers shortlist,stromal,0.6317,22.8,0.03708,0.6317,0.02923
+LOC100506098,oral-cancer-biomarkers shortlist,not in dataset,,,,,
+SCIN,oral-cancer-biomarkers shortlist,malignant,0.6969,26.28,0.6969,0.1741,0.09376
+C21orf15,oral-cancer-biomarkers shortlist,not detected,0.01644,0.9732,0.01013,0.002833,0.01644
+SPRR2G,oral-cancer-biomarkers shortlist,not detected,0.009202,0.2257,0.009202,0.00388,0.004134
+LOC441178,oral-cancer-biomarkers shortlist,not in dataset,,,,,
+FAM3D,oral-cancer-biomarkers shortlist,not detected,0.03785,1.535,0.03785,0.02586,0.0002084
+ANKRD20A11P,oral-cancer-biomarkers shortlist,not detected,0.03143,1.886,0.02105,0.01114,0.03143
+CLDN10,oral-cancer-biomarkers shortlist,malignant,0.08878,7.675,0.08878,0.06719,0.02171
+KRT16,oral-cancer-biomarkers shortlist,malignant,3.722,75.12,3.722,0.08387,0.07401
+LRRC15,oral-cancer-biomarkers shortlist,stromal,0.3477,8.959,0.00753,0.3477,0.002381
+ATP6V0A4,oral-cancer-biomarkers shortlist,not detected,0.021,0.9481,0.021,0.0001906,0.0004774
+MMP1,oral-cancer-biomarkers shortlist,malignant,0.7196,14.36,0.7196,0.3602,0.01179
+ZG16B,oral-cancer-biomarkers shortlist,not detected,0.05041,1.764,0.04827,0.005057,0.05041
+FMO9P,oral-cancer-biomarkers shortlist,not detected,0.1031,3.792,0.1031,0.001423,0
+PSCA,oral-cancer-biomarkers shortlist,not detected,0.08333,2.302,0.08333,0,0
+WDR66,oral-cancer-biomarkers shortlist,malignant,2.363,80.14,2.363,0.06685,0.01689
+CXCL14,added from literature,malignant,4.562,74.22,4.562,1.24,0.04626

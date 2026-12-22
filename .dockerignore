@@ -1,0 +1,6 @@
+.venv
+data
+results
+work
+.nextflow*
+*.ipynb
